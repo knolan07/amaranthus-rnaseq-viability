@@ -1,0 +1,21 @@
+﻿Sample_ID,Species,Condition,Replicate,Sample_Type,Sample_Source,Extraction_Method,Buffer,RNA_conc_Qubit_ng_uL,RNA_conc_TapeStation_ng_uL,RIN
+S1_Apal10_1,Amaranthus palmeri,Control,1,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,1.26,6
+S2_Apal10_2,Amaranthus palmeri,Control,2,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,1.99,6.3
+S3_Apal10_3,Amaranthus palmeri,Control,3,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,1.71,6.3
+S4_Apal10_4,Amaranthus palmeri,Control,4,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,4,1.15,6.3
+S5_Apal10_5,Amaranthus palmeri,Control,5,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,3.08,6.1
+S6_Apal10_6,Amaranthus palmeri,Imbibed,1,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,4,5.23,3.4
+S7_Apal10_7,Amaranthus palmeri,Imbibed,2,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,7.18,4.3
+S8_Apal10_8,Amaranthus palmeri,Imbibed,3,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,4.47,3.3
+S9_Apal10_9,Amaranthus palmeri,Imbibed,4,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,10,5.29,4.3
+S10_Apal10_10,Amaranthus palmeri,Imbibed,5,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,10,NA,NA
+S11_Atub19_1,Amaranthus tuberculatus,Control,1,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,1.28,6.5
+S12_Atub19_2,Amaranthus tuberculatus,Control,2,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,2.78,6.8
+S13_Atub19_3,Amaranthus tuberculatus,Control,3,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,4,2.7,6.4
+S14_Atub19_4,Amaranthus tuberculatus,Control,4,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,4,5.01,6.9
+S15_Atub19_5,Amaranthus tuberculatus,Control,5,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,8.35,5.4
+S16_Atub19_6,Amaranthus tuberculatus,Imbibed,1,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,6.91,3.3
+S17_Atub19_7,Amaranthus tuberculatus,Imbibed,2,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,7.63,3.5
+S18_Atub19_8,Amaranthus tuberculatus,Imbibed,3,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,4,5.13,2.8
+S19_Atub19_9,Amaranthus tuberculatus,Imbibed,4,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,6,NA,NA
+S20_Atub19_10,Amaranthus tuberculatus,Imbibed,5,RNA,Seeds,RNeasy Plant Mini Kit Qiagen,Rnase-free water,4,9.05,2.2

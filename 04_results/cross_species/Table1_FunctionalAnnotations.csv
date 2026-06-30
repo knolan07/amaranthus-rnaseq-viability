@@ -1,0 +1,14 @@
+tub_gene,pal_gene,Orthogroup,category,putative_function,E-value,Identity,Coverage
+At.02g078060,MAKER_25242,OG0012575,Upregulated,Uncharacterized protein,2.00E-79,98%,100%
+At.02g070440,MAKER_28660,OG0013523,Upregulated,Cytochrome P450 monooxygenase (CYP72A family),0,96%,100%
+At.02g153600,MAKER_28466,OG0002729,Upregulated,Uncharacterized protein (conserved in plants),0,92%,100%
+At.01g023160,MAKER_03180,OG0003979,Upregulated,Glucose-1-phosphate adenylyltransferase (large subunit),0,95.04%,100%
+At.04g185870,MAKER_24880,OG0012531,Upregulated,?-galactosidase,0,95%,100%
+At.01g060550,MAKER_15802,OG0011613,Downregulated,11S globulin seed storage protein,0,92%,100%
+At.03g173890,MAKER_19695,OG0000676,Downregulated,Peptide precursor protein (moroidin-like),7.00E-123,73%,100%
+At.04g183620,MAKER_27459,OG0003875,Downregulated,Uncharacterized protein (conserved in plants),0,86%,100%
+At.06g228130,MAKER_18653,OG0004694,Downregulated,Increased DNA methylation protein 2 (IDM2-like),0,97%,100%
+At.03g173880,MAKER_19696,OG0000858,Downregulated,BURP domain-containing protein (BNM2-like),3.00E-120,93%,100%
+At.05g199510,MAKER_01128,OG0003624,Housekeeping,Polyadenylate-binding protein (PABP),0,98%,100%
+At.01g062020,MAKER_15625,OG0002523,Housekeeping,eukaryotic translation initiation factor 3 subunit C,0,98%,100%
+At.05g213500,MAKER_02150,OG0008351,Housekeeping,polyadenylate-binding protein RBP47-like,0,94%,100%

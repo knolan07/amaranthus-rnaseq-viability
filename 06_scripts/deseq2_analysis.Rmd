@@ -1,0 +1,198 @@
+---
+title: "deseq2_analysis"
+author: "Kathleen Nolan"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    toc_float: true
+    number_sections: true
+    theme: flatly
+    code_folding: hide
+  word_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+# Differential Expression Analysis of Amaranthus Seeds
+
+## Overview
+
+This analysis identifies candidate gene expression patterns associated with seed viability and imbibition in *Amaranthus palmeri* and *Amaranthus tuberculatus*.
+
+The pipeline includes:
+
+- DESeq2-based differential expression analysis
+- Orthogroup mapping across species
+- Identification of shared upregulated, downregulated, and housekeeping genes
+
+
+## Input Data
+
+Gene-level count matrices were generated using featureCounts and are provided as tab-delimited files:
+
+- `palmeri_counts_ref.txt`
+- `tuberc_counts.txt`
+
+These files contain raw counts for each gene across all samples.
+
+
+
+```{r setup, message=FALSE, warning=FALSE}
+library(DESeq2)
+library(tidyverse)
+library(stringr)
+library(tools)
+library(apeglm)
+library(ggpubr)
+library(ggplotify)
+
+set.seed(123)
+
+dir.create("../04_results/cross_species", recursive = TRUE, showWarnings = FALSE)
+dir.create("../04_results/deseq2", recursive = TRUE, showWarnings = FALSE)
+dir.create("../04_results/candidate_barcodes", recursive = TRUE, showWarnings = FALSE)
+
+```
+
+
+```{r deseq-function}
+run_deseq <- function(count_file, control_range) {
+
+  counts <- read_delim(count_file, delim = "\t", comment = "#", col_types = cols())
+
+  sample_cols <- colnames(counts)[7:ncol(counts)]
+
+  clean_names <- basename(sample_cols) %>%
+    file_path_sans_ext() %>%
+    str_remove("\\.sorted$")
+
+  colnames(counts)[7:ncol(counts)] <- clean_names
+
+  sample_id <- str_extract(clean_names, "^S\\d+")
+  num <- as.integer(str_remove(sample_id, "S"))
+
+  condition <- ifelse(num %in% control_range, "Control", "Imbibed")
+  condition <- factor(condition, levels = c("Control", "Imbibed"))
+
+  coldata <- data.frame(row.names = clean_names,
+                        sample = sample_id,
+                        condition = condition)
+
+  mat <- counts[, clean_names] %>% as.matrix()
+  mat <- round(apply(mat, 2, as.numeric))
+  storage.mode(mat) <- "integer"
+
+  rownames(mat) <- counts$Geneid
+  mat <- mat[rowSums(mat) > 0, ]
+
+  dds <- DESeqDataSetFromMatrix(mat, coldata, design = ~ condition)
+  dds <- collapseReplicates(dds, groupby = coldata$sample)
+  dds <- DESeq(dds)
+
+  res <- results(dds, contrast = c("condition", "Imbibed", "Control"))
+  shrk <- lfcShrink(dds, coef = "condition_Imbibed_vs_Control", type = "apeglm")
+
+  return(list(dds = dds, res = res, shrk = shrk))
+}
+```
+
+
+## Figure 1. Differential expression and sample clustering
+
+**A, C:** MA plots showing log2 fold change versus mean normalized counts for *A. palmeri* (A) and *A. tuberculatus* (C).  
+**B, D:** Principal component analysis (PCA) plots of variance-stabilized expression values colored by treatment condition.
+
+
+```{r run-analysis, message=FALSE}
+pal <- run_deseq("../02_data/processed/palmeri_counts_ref.txt", 1:5)
+tub <- run_deseq("../02_data/processed/tuberc_counts.txt", 11:15)
+
+pal_df <- as.data.frame(pal$shrk) %>% rownames_to_column("gene")
+tub_df <- as.data.frame(tub$shrk) %>% rownames_to_column("gene")
+```
+
+
+```{r figure1, fig.width=11, fig.height=9, message=FALSE, warning=FALSE}
+
+# ---------- MA plots (FIXED formatting) ----------
+
+p_ma_pal <- ggplotify::as.ggplot(function() {
+  par(bg = "white", mar = c(6, 5, 2, 2), xaxs = "i", yaxs = "i")
+  plotMA(pal$shrk, ylim = c(-5, 5))
+}) +
+  theme(
+    panel.background = element_rect(fill = "white"),
+    plot.background = element_rect(fill = "white"),
+    panel.grid = element_blank()
+  )
+
+
+p_ma_tub <- ggplotify::as.ggplot(function() {
+  par(bg = "white", mar = c(6, 5, 2, 2), xaxs = "i", yaxs = "i")
+  plotMA(tub$shrk, ylim = c(-5, 5))
+}) +
+  theme(
+    panel.background = element_rect(fill = "white"),
+    plot.background = element_rect(fill = "white"),
+    panel.grid = element_blank()
+)
+
+
+# ---------- PCA plots ----------
+
+pal_vsd <- vst(pal$dds, blind = FALSE)
+pal_pca <- plotPCA(pal_vsd, intgroup = "condition", returnData = TRUE)
+percentVar_pal <- round(100 * attr(pal_pca, "percentVar"))
+
+p_pca_pal <- ggplot(pal_pca, aes(PC1, PC2, color = condition)) +
+  geom_point(size = 3) +
+  xlab(paste0("PC1: ", percentVar_pal[1], "% variance")) +
+  ylab(paste0("PC2: ", percentVar_pal[2], "% variance")) +
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    plot.margin = margin(10, 10, 10, 10)
+  )
+
+
+tub_vsd <- vst(tub$dds, blind = FALSE)
+tub_pca <- plotPCA(tub_vsd, intgroup = "condition", returnData = TRUE)
+percentVar_tub <- round(100 * attr(tub_pca, "percentVar"))
+
+p_pca_tub <- ggplot(tub_pca, aes(PC1, PC2, color = condition)) +
+  geom_point(size = 3) +
+  xlab(paste0("PC1: ", percentVar_tub[1], "% variance")) +
+  ylab(paste0("PC2: ", percentVar_tub[2], "% variance")) +
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    plot.margin = margin(10, 10, 10, 10)
+  )
+
+
+# ---------- Combine panel (FINAL FIXED VERSION) ----------
+
+ggpubr::ggarrange(
+  p_ma_pal, p_pca_pal,
+  p_ma_tub, p_pca_tub,
+  ncol = 2, nrow = 2,
+  labels = c("A", "B", "C", "D"),
+  font.label = list(size = 16, face = "bold"),
+  common.legend = TRUE,
+  legend = "bottom",
+  align = "hv"
+)
+
+
+```
+
+
+
