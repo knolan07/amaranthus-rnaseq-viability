@@ -1,4 +1,5 @@
 # RNA-seq Viability Project (Amaranthus)
+(https://doi.org/10.5281/zenodo.21053929)
 
 ## Overview
 This repository contains the RNA-seq analysis pipeline used to identify gene expression patterns associated with seed viability and imbibition in *Amaranthus palmeri* and *Amaranthus tuberculatus*.
