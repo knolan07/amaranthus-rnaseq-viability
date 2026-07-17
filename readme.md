@@ -13,7 +13,7 @@ The study focuses on:
 
 ## Data availability
 Raw sequencing data are available via:
-NCBI BioProject: PRJNA143446  
+NCBI BioProject: PRJNA1434464  
 
 Reference genomes and annotations were obtained from CoGe:
 - *A. palmeri* (accession 55760)  
